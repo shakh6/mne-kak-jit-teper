@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым годом, моя любимая ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Orqa fondagi yog'ilib turuvchi emojilar uchun konteyner -->
+    <div id="emoji-container"></div>
+
+    <!-- 0. QULF EKRANI (Taymer va Parol) -->
+    <div id="lock-screen" class="screen active">
+        <div class="glass-card lock-card">
+            <h2 class="unlock-date">Открытие: 01.01.2027 00:00</h2>
+            <div id="countdown">00 : 00 : 00 : 00</div>
+            <p class="lock-subtitle">Этот подарок откроется в Новый год, или если ты знаешь секретный пароль...</p>
+            
+            <div class="password-box">
+                <input type="password" id="password-input" placeholder="Введите пароль...">
+                <button id="unlock-btn" class="glow-btn">Открыть</button>
+            </div>
+            <p id="error-msg" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- 1. BIRINCHI SAHIFA (Yangi yil tabrigi) -->
+    <div id="page-1" class="screen">
+        <div class="glass-card content-card">
+            <h1 class="main-title">С Новым годом, моя любимая!</h1>
+            <div class="divider">❤️ 🎄 🌹</div>
+            
+            <div id="text-1" class="typewriter-text"></div>
+            
+            <button id="next-btn" class="glow-btn hidden">Далее</button>
+        </div>
+    </div>
+
+    <!-- 2. IKKINCHI SAHIFA (Xat va Musiqa) -->
+    <div id="page-2" class="screen">
+        <div class="glass-card content-card">
+            <!-- Spotify Musiqa pleyeri -->
+            <div class="music-player">
+                <p class="music-label">🎵 Включи, чтобы прочувствовать этот момент...</p>
+                <iframe id="spotify-frame" style="border-radius:12px" 
+                    src="https://open.spotify.com/embed/track/7gJe46esUwSaHHN87lE2zr?utm_source=generator&theme=0" 
+                    width="100%" height="152" frameBorder="0" allowfullscreen="" 
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                    loading="lazy">
+                </iframe>
+                <p class="music-hint">(Из-за правил браузера, если музыка не началась сама, нажми кнопку ▶ Play выше)</p>
+            </div>
+
+            <div class="divider">💌 ❄️ 🌹</div>
+            
+            <div id="text-2" class="typewriter-text"></div>
+            
+            <div id="final-heart" class="final-signature hidden">Я тебя очень сильно люблю. Навсегда твой. ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. SOZLAMALAR ---
+        const CORRECT_PASSWORD = "sansz yashomiman Munism";
+        const UNLOCK_TIME = new Date("January 1, 2027 00:00:00").getTime();
+
+        // 1-sahifa matni
+        const congratulationText = `Моя родная, моя единственная, самая дорогая и любимая девочка...
+
+С Новым 2027 годом тебя! В эту волшебную ночь, когда весь мир загадывает желания, у меня в голове и в сердце есть только одно — ты. Как же сильно я тебя люблю! Ты даже не представляешь, насколько ты важна для меня. Как хорошо, что ты есть в моей жизни, что именно тебя судьба подарила мне.
+
+Подумай только — за нашими плечами уже 3 целых года! Три года нашей любви, наших историй, наших улыбок, споров, примирений и бесконечной нежности. За всё это время мы выросли вместе, повзрослели, изменились, но одно оставалось неизменным — моя безграничная любовь к тебе. Мы прошли через многое, и каждый день рядом с тобой делал меня лучше, сильнее и счастливее.
+
+Ты — мой мир, моё спокойствие, моя главная мечта. Я всегда хотел и хочу сделать тебя своей, беречь тебя от всего плохого, обнимать крепко-крепко и никогда не отпускать. Я верю, что мы обязательно будем счастливы, что впереди у нас ещё десятки таких Новых годов, которые мы встретим вместе, держась за руки. Спасибо тебе за каждый миг, за твой смех, за твои глаза, за то, что ты — это ты.`;
+
+        // 2-sahifa matni (Xat)
+        const letterText = `Я знаю, что 29.12.2026 был совсем не хорошим днём... Честно говоря, в моей голове до сих пор тяжело укладывается всё, что произошло. С одной стороны, я пытаюсь понять тебя, понять, почему ты приняла решение расстаться, что было у тебя на душе в тот момент. Я уважаю твои чувства, но...
+
+Знай одно: я всё равно безумно люблю тебя. И я знаю, что ты моя, и будешь моей, несмотря ни на что. Я никогда, даже в самых страшных мыслях, не мог себе представить, что 2027 год придёт вот так — без твоего тепла рядом. 
+
+Я так сильно к тебе привык... Я не могу не скучать по тебе, даже если не вижу тебя всего 10 минут. Я просто не выдерживаю разлуки с тобой, внутри всё сжимается от пустоты. Я привык к тому, что есть человек, который всегда спросит, как я, как прошёл мой день, поел ли я, всё ли у меня хорошо... И теперь я даже не представляю, как будет проходить моё состояние, и как будешь справляться ты. Мне страшно даже думать о том, как ты там без меня.
+
+Моя любимая, моя Дорогая!... Пусть этот Новый год смоет всю боль и все обиды прошлого года. Я жду тебя, я верю в нас, я верю, что настоящая любовь способна преодолеть любые преграды и любые паузы. Береги себя, пожалуйста. Ты — самое ценное, что у меня есть. С Новым годом, моя душа...`;
+
+        // --- 2. ORQA FON EMOJILARI ---
+        const emojis = ['❤️', '🌹', '🎄', '❄️', '💖', '✨'];
+        const emojiContainer = document.getElementById('emoji-container');
+
+        function createEmoji() {
+            const el = document.createElement('div');
+            el.classList.add('falling-emoji');
+            el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 20 + 16) + 'px';
+            el.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            el.style.opacity = Math.random() * 0.6 + 0.3;
+            emojiContainer.appendChild(el);
+
+            setTimeout(() => {
+                el.remove();
+            }, 10000);
+        }
+        setInterval(createEmoji, 300);
+
+        // --- 3. TAYMER VA PAROL ---
+        const lockScreen = document.getElementById('lock-screen');
+        const page1 = document.getElementById('page-1');
+        const page2 = document.getElementById('page-2');
+        const countdownEl = document.getElementById('countdown');
+        const passwordInput = document.getElementById('password-input');
+        const unlockBtn = document.getElementById('unlock-btn');
+        const errorMsg = document.getElementById('error-msg');
+        let isUnlocked = false;
+
+        function unlockSite() {
+            if (isUnlocked) return;
+            isUnlocked = true;
+            lockScreen.classList.remove('active');
+            setTimeout(() => {
+                page1.classList.add('active');
+                typeWriter(congratulationText, document.getElementById('text-1'), 35, () => {
+                    document.getElementById('next-btn').classList.remove('hidden');
+                });
+            }, 600);
+        }
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = UNLOCK_TIME - now;
+
+            if (distance <= 0) {
+                countdownEl.innerHTML = "00 : 00 : 00 : 00";
+                unlockSite();
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownEl.innerHTML = 
+                String(days).padStart(2, '0') + "д : " +
+                String(hours).padStart(2, '0') + "ч : " +
+                String(minutes).padStart(2, '0') + "м : " +
+                String(seconds).padStart(2, '0') + "с";
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        unlockBtn.addEventListener('click', () => {
+            if (passwordInput.value.trim() === CORRECT_PASSWORD) {
+                errorMsg.innerText = "";
+                unlockSite();
+            } else {
+                errorMsg.innerText = "Неверный пароль... Попробуй ещё раз ❤️";
+                passwordInput.classList.add('shake');
+                setTimeout(() => passwordInput.classList.remove('shake'), 500);
+            }
+        });
+
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') unlockBtn.click();
+        });
+
+        // --- 4. MATNNI KETMA-KET YOZISH (Typewriter) ---
+        function typeWriter(text, element, speed, callback) {
+            let i = 0;
+            element.innerHTML = "";
+            function type() {
+                if (i < text.length) {
+                    if (text.charAt(i) === '\n') {
+                        element.innerHTML += '<br>';
+                    } else {
+                        element.innerHTML += text.charAt(i);
+                    }
+                    i++;
+                    // Avtomatik pastga tushib borishi uchun
+                    element.scrollTop = element.scrollHeight;
+                    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                    setTimeout(type, speed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            type();
+        }
+
+        // --- 5. IKKINCHI SAHIFAGA O'TISH ---
+        document.getElementById('next-btn').addEventListener('click', () => {
+            page1.classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                page2.classList.add('active');
+                typeWriter(letterText, document.getElementById('text-2'), 40, () => {
+                    document.getElementById('final-heart').classList.remove('hidden');
+                });
+            }, 600);
+        });
+    </script>
+</body>
+</html>
